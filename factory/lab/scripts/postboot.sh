@@ -31,6 +31,13 @@ hostname '%HOST%'
 /usr/sbin/svcadm restart svc:/network/service:default
 
 #
+# The Internet at the office does not have consistently fantastic
+# peering, so make sure we're putting our best foot forward with TCP:
+#
+/sbin/ipadm set-prop -p send_buf=512000 tcp || true
+/sbin/ipadm set-prop -p recv_buf=512000 tcp || true
+
+#
 # Create a ramdisk-backed ZFS pool to hold work.  Give it the name rpool so
 # that existing tools that create, say, "rpool/work" will get roughly what they
 # expect.
