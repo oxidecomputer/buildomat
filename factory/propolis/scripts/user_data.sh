@@ -31,7 +31,6 @@ if [[ $(uname -s) == SunOS ]]; then
 	#
 	ipadm set-prop -p send_buf=512000 tcp || true
 	ipadm set-prop -p recv_buf=512000 tcp || true
-	ipadm set-prop -p congestion_control=cubic tcp || true
 fi
 
 while :; do
