@@ -33,7 +33,6 @@ hostname '%HOST%'
 # Use the same TCP settings as the gimlet and propolis factories.
 /sbin/ipadm set-prop -p send_buf=512000 tcp || true
 /sbin/ipadm set-prop -p recv_buf=512000 tcp || true
-/sbin/ipadm set-prop -p congestion_control=cubic tcp || true
 
 #
 # Create a ramdisk-backed ZFS pool to hold work.  Give it the name rpool so
