@@ -500,6 +500,14 @@ impl ClientWrap {
             commit_id: commit_id.to_string(),
         };
 
+        /*
+         * Poll output commits on a backoff.  In practice, many artifacts are
+         * small and commit quickly, so we choose a short initial interval.
+         */
+        const OUTPUT_POLL_MIN_MS: u64 = 100;
+        const OUTPUT_POLL_MAX_MS: u64 = 1000;
+
+        let mut delay_ms = OUTPUT_POLL_MIN_MS;
         loop {
             match self
                 .client
@@ -516,7 +524,8 @@ impl ClientWrap {
                          * obviously be better to be notified, e.g., through
                          * long polling.
                          */
-                        sleep_ms(1000).await;
+                        sleep_ms(delay_ms).await;
+                        delay_ms = (delay_ms * 2).min(OUTPUT_POLL_MAX_MS);
                         continue;
                     }
 
