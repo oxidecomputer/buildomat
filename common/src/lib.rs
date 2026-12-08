@@ -25,7 +25,7 @@ where
         std::fs::File::open(n).map_err(|e| anyhow!("opening {n:?}: {e}"))?;
     let mut buf = String::new();
     f.read_to_string(&mut buf).map_err(|e| anyhow!("reading {n:?}: {e}"))?;
-    Ok(toml::from_str(&buf).map_err(|e| anyhow!("parsing {n:?}: {e}"))?)
+    toml::from_str(&buf).map_err(|e| anyhow!("parsing {n:?}: {e}"))
 }
 
 pub fn make_log(name: &'static str) -> Logger {
