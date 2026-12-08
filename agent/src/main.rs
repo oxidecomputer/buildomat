@@ -501,7 +501,7 @@ impl ClientWrap {
         };
 
         /*
-         * Poll output commits on a backoff.  In practice, many artifacts are
+         * Poll output commits on a backoff.  In practice, many artefacts are
          * small and commit quickly, so we choose a short initial interval.
          */
         const OUTPUT_POLL_MIN_MS: u64 = 100;
